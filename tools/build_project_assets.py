@@ -12,7 +12,7 @@ Usage:
     2. From the portfolio folder, run:
        python3 tools/build_project_assets.py path/to/that/folder
 
-Needs Python 3 with Pillow (with WebP support) and poppler-utils (pdfimages, pdftoppm).
+Needs Python 3 with Pillow (with WebP support) and openpyxl, and poppler-utils (pdfimages, pdftoppm).
 """
 import base64
 import csv
@@ -26,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 
+import openpyxl
 from PIL import Image, ImageDraw
 
 if len(sys.argv) != 2:
@@ -99,9 +100,9 @@ save_webp(shot.crop((min(cols), min(rows), max(cols) + 1, max(rows) + 1)), "visi
 # Turbine: the original MATLAB output.
 save_webp(Image.open(repo("MATLAB-projects", "1. Bladeoptimization", "Output.png")), "turbine-matlab.webp", 1100)
 
-# Dissertation: Figure 9, log cumulative returns of the best rules against buy and hold on the test set (page 38).
-save_webp(pdf_page_image(repo("Dissertation-ML-vs-Technical-Analysis-", "report", "Report.pdf"), 38, 0),
-          "trading-rules-test.webp", 1100)
+# Dissertation: Figure 8, log cumulative returns of the best rules against buy and hold, 2010 to 2021 (page 34).
+save_webp(pdf_page_image(repo("Dissertation-ML-vs-Technical-Analysis-", "report", "Report.pdf"), 34, 0),
+          "trading-rules-train.webp", 1100)
 
 # Text classification: word clouds for each newsgroup (notebook cell 36).
 text_nb = notebook(repo("Text-Categorization-NLP-Newsgrouping", "code", "groupCode_G3.ipynb"))
@@ -136,12 +137,14 @@ def poster_without_number(pdf):
 save_webp(poster_without_number(repo("Time-Series-Forecasting-Ambulance-Service-Calls", "poster", "Final_poster.pdf")),
           "ambulance-poster.webp", 1200, quality=84)
 
-# Credit risk: ROC curves of the four scorecards (report page 40).
-save_webp(pdf_page_image(repo("Credit-Risk-Scoring-Project", "report", "Credit Risk Report.pdf"), 40, 2),
-          "credit-roc.webp", 644, quality=88)
+# Credit risk: ROC curves of the four scorecards, one panel for each group of applicants (report page 40).
+save_webp(pdf_page_image(repo("Credit-Risk-Scoring-Project", "report", "Credit Risk Report.pdf"), 40, 0),
+          "credit-roc.webp", 1071, quality=88)
 
-# Commercial analytics: the Tableau executive dashboard.
-save_webp(Image.open(repo("commercial-analytics-dashboard", "Executive Dashboard.png")), "dashboard-exec.webp", 1000)
+# Commercial analytics: the two Tableau dashboards.
+save_webp(Image.open(repo("commercial-analytics-dashboard", "Executive Dashboard.png")), "dashboard-exec.webp", 1200)
+save_webp(Image.open(repo("commercial-analytics-dashboard", "Campaign Performance Dashboard.png")),
+          "dashboard-campaigns.webp", 1200)
 
 # Educational game: a gameplay screenshot.
 save_webp(Image.open(repo("GarbageSorting-WebGame", "frontend", "img", "jietu2.jpg")), "game-play.webp", 900)
@@ -219,12 +222,6 @@ car = {
     "rows": len(records),
     "interested": sum(r["Result"] == "1" for r in records),
     "features": [],
-    # Best tuned models, from the repo README: PR-AUC, ROC-AUC, Cohen's kappa.
-    "models": [
-        ["XGBoost", 0.600, 0.775, 0.248],
-        ["Random forest", 0.559, 0.763, 0.288],
-        ["K-nearest neighbours", 0.502, 0.718, 0.256],
-    ],
 }
 for key, name, get, groups in features:
     n, k = collections.Counter(), collections.Counter()
@@ -235,6 +232,32 @@ for key, name, get, groups in features:
     car["features"].append({"key": key, "name": name,
                             "groups": [[names.get(g, g), n[g], k[g]] for g in groups if n[g]]})
 data["car"] = car
+
+# Credit risk: applicants and bad risks for each checking account status. The names come from the
+# German Credit data's own documentation.
+sheet = openpyxl.load_workbook(repo("Credit-Risk-Scoring-Project", "data", "GermanCreditData.xlsx"),
+                               read_only=True, data_only=True)["Sheet1"]
+rows_iter = sheet.iter_rows(values_only=True)
+header = list(next(rows_iter))
+checking, bad = header.index("Checking"), header.index("Bad")
+applicants, bad_risks = collections.Counter(), collections.Counter()
+for r in rows_iter:
+    if r[checking] is not None:
+        applicants[r[checking]] += 1
+        bad_risks[r[checking]] += r[bad]
+accounts = {1: "1: overdrawn", 2: "2: up to 200 DM", 3: "3: 200 DM or more", 4: "4: no checking account"}
+data["credit"] = {
+    "applicants": sum(applicants.values()),
+    "bad": sum(bad_risks.values()),
+    "accounts": [[name, applicants[k], bad_risks[k]] for k, name in accounts.items()],
+    # The notebook's scores on the validation data: AUC, Gini and KS.
+    "scorecards": [
+        ["Accounts 1 and 2, linear", 0.634, 0.269, 0.229],
+        ["Accounts 1 and 2, logistic", 0.629, 0.258, 0.228],
+        ["Accounts 3 and 4, linear", 0.645, 0.290, 0.325],
+        ["Accounts 3 and 4, logistic", 0.645, 0.289, 0.314],
+    ],
+}
 
 
 # Text classification: per-class precision, recall and F1 from the notebook's classification
@@ -262,29 +285,30 @@ data["text"] = {"models": [
     {"name": "BERT", **classification_report(143)},
 ]}
 
-# Dissertation: test-period results (report Tables 9, 10 and 11) and White's Reality Check
-# p-values (Table 8).
+# Dissertation: annualised return % of the best rule of each type and of buy and hold in the period
+# used to pick the rules (report Table 7), then of the same rules and the models on unseen data
+# (Tables 9, 10 and 11).
 data["trading"] = {
-    # name, kind, annualised return %, cumulative return %
-    "test": [
-        ["LSTM, RSI and MACD", "ml", 138.40, 780.60],
-        ["LSTM, all four indicators", "ml", 81.72, 335.75],
-        ["RSI rule (RSI2)", "rule", 80.32, 404.78],
-        ["MACD rule (MACD2)", "rule", 62.46, 279.06],
-        ["SVM, RSI and MACD", "ml", 27.19, 91.57],
-        ["Bollinger Bands rule (BB2)", "rule", 11.61, 35.20],
-        ["LSTM, Bollinger Bands and MA", "ml", 6.92, 17.93],
-        ["SVM, all four indicators", "ml", -1.80, -4.78],
-        ["Moving average rule (MA1)", "rule", -6.64, -17.21],
-        ["Buy and hold", "benchmark", -8.63, -21.94],
-        ["SVM, Bollinger Bands and MA", "ml", -19.54, -44.43],
+    # name, kind, annualised return %
+    "train": [
+        ["Buy and hold", "benchmark", 55.89],
+        ["MACD rule", "rule", 33.86],
+        ["RSI rule", "rule", 25.08],
+        ["Bollinger Bands rule", "rule", 14.40],
+        ["Moving average rule", "rule", 6.49],
     ],
-    # rule, p-value for Sharpe ratio, annualised return and cumulative return
-    "wrc": [
-        ["MA1", 0.107, 1.000, 1.000],
-        ["MACD2", 0.039, 1.000, 1.000],
-        ["BB2", 0.175, 0.998, 0.998],
-        ["RSI2", 0.092, 1.000, 1.000],
+    "test": [
+        ["LSTM, RSI and MACD", "ml", 138.40],
+        ["LSTM, all four indicators", "ml", 81.72],
+        ["RSI rule", "rule", 80.32],
+        ["MACD rule", "rule", 62.46],
+        ["SVM, RSI and MACD", "ml", 27.19],
+        ["Bollinger Bands rule", "rule", 11.61],
+        ["LSTM, Bollinger Bands and MA", "ml", 6.92],
+        ["SVM, all four indicators", "ml", -1.80],
+        ["Moving average rule", "rule", -6.64],
+        ["Buy and hold", "benchmark", -8.63],
+        ["SVM, Bollinger Bands and MA", "ml", -19.54],
     ],
 }
 

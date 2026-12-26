@@ -333,8 +333,8 @@
       const draw = () => {
         if (view === "weeks") {
           weekly(weeks[0][0], [2017, 2018, 2019, 2020, 2021, 2022].map((yr) => [Date.UTC(yr, 0, 1), String(yr)]),
-            "Calls fell from about 20 a week in 2017 to under 10 by 2022.",
-            "Weekly ambulance calls from January 2017 to October 2022, falling from about 20 a week to under 10, followed by an eight-week forecast.");
+            "Calls fell from about 18 a week in 2017 to about 8 in 2022.",
+            "Weekly ambulance calls from January 2017 to October 2022, falling from about 18 a week in 2017 to about 8 in 2022, followed by an eight-week forecast.");
         } else if (view === "forecast") {
           weekly(Date.UTC(2022, 0, 1), months.map((name, i) => [Date.UTC(2022, i * 2, 1), i ? name : "Jan 2022"]),
             forecastText,
@@ -357,74 +357,83 @@
       onResize(stage, draw);
     },
 
-    // Car insurance: who is interested, and how the three models compare.
+    // Car insurance: the share of customers interested, by group.
     car(figure) {
       const C = DATA.car;
       const stage = slot(figure, "stage");
       const readout = slot(figure, "readout");
-      const sub = slot(figure, "sub");
       const overall = (C.interested / C.rows) * 100;
-      let view = "groups";
       let feature = C.features[0].key;
-      let metric = 1;
-      const metrics = [[1, "PR-AUC"], [2, "ROC-AUC"], [3, "Cohen’s kappa"]];
-      const notes = {
-        1: "PR-AUC suits imbalanced data like this. Guessing would score about 0.12.",
-        2: "ROC-AUC: 0.5 is random guessing and 1 is perfect.",
-        3: "Cohen’s kappa: agreement beyond chance, where 0 is chance and 1 is perfect.",
-      };
-      const baselines = {
-        1: { value: C.interested / C.rows, label: `Guessing ${(C.interested / C.rows).toFixed(2)}` },
-        2: { value: 0.5, label: "Random 0.5" },
-      };
 
       const draw = () => {
-        if (view === "groups") {
-          const f = C.features.find((x) => x.key === feature);
-          readout.textContent = `Dashed line: ${overall.toFixed(1)}% of all customers. Groups above it are highlighted.`;
-          barChart(stage, f.groups.map(([name, n, k]) => {
-            const rate = (k / n) * 100;
+        const f = C.features.find((x) => x.key === feature);
+        readout.textContent = `Dashed line: ${overall.toFixed(1)}% of all customers. Groups above it are highlighted.`;
+        barChart(stage, f.groups.map(([name, n, k]) => {
+          const rate = (k / n) * 100;
+          return {
+            label: name,
+            value: rate,
+            kind: name === "Not recorded" ? "muted" : rate > overall ? "accent" : "",
+            tip: `${name}: ${number.format(k)} of ${number.format(n)} customers interested`,
+          };
+        }), {
+          label: `Share of customers interested in car insurance, by ${f.name.toLowerCase()}`,
+          format: (v) => `${v.toFixed(1)}%`,
+          domain: [0, 30],
+          labelWidth: 140,
+          refs: [{ value: overall, label: `All customers ${overall.toFixed(1)}%` }],
+        });
+      };
+      segmented(slot(figure, "controls"), "Choose a customer group", C.features.map((f) => [f.key, f.name]), feature,
+        (v) => { feature = v; draw(); });
+      draw();
+      onResize(stage, draw);
+    },
+
+    // Credit risk: the share of bad risks by checking account, and the four scorecards.
+    credit(figure) {
+      const C = DATA.credit;
+      const stage = slot(figure, "stage");
+      const readout = slot(figure, "readout");
+      const overall = (C.bad / C.applicants) * 100;
+      let view = "accounts";
+
+      const draw = () => {
+        if (view === "accounts") {
+          readout.textContent = `Dashed line: ${overall.toFixed(0)}% of all applicants were bad risks. Groups above it are highlighted.`;
+          barChart(stage, C.accounts.map(([name, n, bad]) => {
+            const rate = (bad / n) * 100;
             return {
               label: name,
               value: rate,
-              kind: name === "Not recorded" ? "muted" : rate > overall ? "accent" : "",
-              tip: `${name}: ${number.format(k)} of ${number.format(n)} customers interested`,
+              kind: rate > overall ? "accent" : "",
+              tip: `${name}: ${bad} of ${n} applicants were bad risks`,
             };
           }), {
-            label: `Share of customers interested in car insurance, by ${f.name.toLowerCase()}`,
+            label: "Share of applicants who were bad risks, by checking account",
             format: (v) => `${v.toFixed(1)}%`,
-            domain: [0, 30],
-            labelWidth: 140,
-            refs: [{ value: overall, label: `All customers ${overall.toFixed(1)}%` }],
+            domain: [0, 50],
+            labelWidth: 175,
+            refs: [{ value: overall, label: `All applicants ${overall.toFixed(0)}%` }],
           });
         } else {
-          const best = Math.max(...C.models.map((mo) => mo[metric]));
-          readout.textContent = notes[metric];
-          barChart(stage, C.models.map((mo) => ({
-            label: mo[0],
-            value: mo[metric],
-            kind: mo[metric] === best ? "accent" : "",
+          readout.textContent = "AUC: 0.5 is guessing and 1 is perfect. All four scorecards are only modestly better than guessing.";
+          barChart(stage, C.scorecards.map(([name, auc, gini, ks]) => ({
+            label: name,
+            value: auc,
+            kind: "accent",
+            tip: `${name}: AUC ${auc.toFixed(3)}, Gini ${gini.toFixed(3)}, KS ${ks.toFixed(3)}`,
           })), {
-            label: metrics.find((x) => x[0] === metric)[1],
+            label: "AUC of the four scorecards",
             format: (v) => v.toFixed(3),
             domain: [0, 1],
-            labelWidth: 170,
-            refs: baselines[metric] ? [baselines[metric]] : [],
+            labelWidth: 205,
+            refs: [{ value: 0.5, label: "Guessing 0.5" }],
           });
         }
       };
-
-      const subControls = () => {
-        sub.textContent = "";
-        if (view === "groups") {
-          segmented(sub, "Choose a feature", C.features.map((f) => [f.key, f.name]), feature, (v) => { feature = v; draw(); });
-        } else {
-          segmented(sub, "Choose a measure", metrics, metric, (v) => { metric = v; draw(); });
-        }
-      };
-      segmented(slot(figure, "controls"), "Choose a view", [["groups", "Who is interested"], ["models", "Model scores"]],
-        view, (v) => { view = v; subControls(); draw(); });
-      subControls();
+      segmented(slot(figure, "controls"), "Choose a view", [["accounts", "Bad risks by account"], ["scores", "Scorecards"]], view,
+        (v) => { view = v; draw(); });
       draw();
       onResize(stage, draw);
     },
@@ -458,63 +467,40 @@
       onResize(stage, draw);
     },
 
-    // Dissertation: test-period returns, and White's Reality Check on the in-sample period.
+    // Dissertation: annualised returns in the period used to pick the rules, and on unseen data.
     trading(figure) {
       const T = DATA.trading;
       const stage = slot(figure, "stage");
       const readout = slot(figure, "readout");
-      const sub = slot(figure, "sub");
-      const legend = slot(figure, "legend");
-      let view = "returns";
-      let measure = 2;
-      let test = 1;
-      const pct = (v) => minus(`${v > 0 ? "+" : ""}${number.format(Math.round(v * 10) / 10)}%`);
-      const wrcNotes = {
-        1: "Only MACD2 is below 0.05, but its Sharpe ratio (−2.18) was still worse than buy and hold’s (−1.93).",
-        2: "All close to 1: no rule beat buy and hold on annualised return.",
-        3: "All close to 1: no rule beat buy and hold on cumulative return.",
+      const mlLegend = slot(figure, "legend").querySelector('[data-kind="ml"]');
+      let view = "train";
+      const pct = (v) => minus(`${v > 0 ? "+" : ""}${v.toFixed(1)}%`);
+      const kinds = { ml: "accent", benchmark: "outline", rule: "" };
+      const periods = {
+        train: {
+          rows: T.train,
+          text: "June 2010 to June 2021: holding the stock returned more than any rule.",
+          label: "Annualised return from June 2010 to June 2021",
+        },
+        test: {
+          rows: T.test,
+          text: "June 2021 to March 2024: the stock fell. All four rules and the three LSTM models did better than holding it.",
+          label: "Annualised return from June 2021 to March 2024",
+        },
       };
 
       const draw = () => {
-        if (view === "returns") {
-          legend.hidden = false;
-          readout.textContent = `${measure === 2 ? "Annualised" : "Cumulative"} returns on unseen data, 23 June 2021 to 22 March 2024.`;
-          const rows = T.test.slice().sort((a, b) => b[measure] - a[measure]);
-          barChart(stage, rows.map(([name, kind, annual, total]) => ({
-            label: name,
-            value: measure === 2 ? annual : total,
-            kind: kind === "ml" ? "accent" : kind === "benchmark" ? "outline" : "",
-            tip: `${name}: annualised ${pct(annual)}, cumulative ${pct(total)}`,
-          })), { label: measure === 2 ? "Annualised return" : "Cumulative return", format: pct, labelWidth: 220 });
-        } else {
-          legend.hidden = true;
-          readout.textContent = wrcNotes[test];
-          barChart(stage, T.wrc.map((row) => ({
-            label: `${row[0]} rule`,
-            value: row[test],
-            kind: row[test] < 0.05 ? "accent" : "",
-          })), {
-            label: "White’s Reality Check p-values",
-            format: (v) => v.toFixed(3),
-            domain: [0, 1],
-            labelWidth: 120,
-            refs: [{ value: 0.05, label: "5% level" }],
-          });
-        }
+        const { rows, text, label } = periods[view];
+        readout.textContent = text;
+        mlLegend.hidden = !rows.some((row) => row[1] === "ml");
+        barChart(stage, rows.slice().sort((a, b) => b[2] - a[2]).map(([name, kind, annual]) => ({
+          label: name,
+          value: annual,
+          kind: kinds[kind],
+        })), { label, format: pct, labelWidth: 220 });
       };
-
-      const subControls = () => {
-        sub.textContent = "";
-        if (view === "returns") {
-          segmented(sub, "Choose a measure", [[2, "Annualised"], [3, "Cumulative"]], measure, (v) => { measure = v; draw(); });
-        } else {
-          segmented(sub, "Choose a measure", [[1, "Sharpe ratio"], [2, "Annualised return"], [3, "Cumulative return"]], test,
-            (v) => { test = v; draw(); });
-        }
-      };
-      segmented(slot(figure, "controls"), "Choose a view", [["returns", "Test-period returns"], ["wrc", "Reality Check"]],
-        view, (v) => { view = v; subControls(); draw(); });
-      subControls();
+      segmented(slot(figure, "controls"), "Choose a period", [["train", "2010 to 2021"], ["test", "2021 to 2024, unseen data"]], view,
+        (v) => { view = v; draw(); });
       draw();
       onResize(stage, draw);
     },

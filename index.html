@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eshaq Rahmani | Robotics, software and mechanical engineering</title>
-  <meta name="description" content="Eshaq Rahmani is a mechanical engineer and software developer studying for an MSc in Robotics at the University of Bristol. Work, projects, education and contact details.">
+  <title>Eshaq Rahmani | Data analytics and data science</title>
+  <meta name="description" content="Eshaq Rahmani is a data science and analytics graduate with a background in software and engineering. Data projects in Python, SQL, R and Tableau, plus work, education and contact details.">
   <meta name="author" content="Eshaq Rahmani">
   <link rel="canonical" href="https://eshaq95.github.io/portfolio/">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Eshaq Rahmani">
-  <meta property="og:description" content="Mechanical engineer and software developer, studying for an MSc in Robotics at the University of Bristol.">
+  <meta property="og:description" content="Data science and analytics graduate with a background in software and engineering.">
   <meta property="og:url" content="https://eshaq95.github.io/portfolio/">
-  <meta property="og:image" content="https://eshaq95.github.io/portfolio/assets/og-image.png">
+  <meta property="og:image" content="https://eshaq95.github.io/portfolio/assets/og-image.png?v=20261226">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Eshaq Rahmani, with a drawing of a robot's planned path and its odometry estimate.">
+  <meta property="og:image:alt" content="Eshaq Rahmani, with a line chart of weekly ambulance calls and the average for each year.">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -25,11 +25,11 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The ?v= numbers make browsers fetch fresh copies after an update. Change them whenever the files change. -->
-  <link rel="stylesheet" href="styles.css?v=20261117b">
+  <link rel="stylesheet" href="styles.css?v=20261226">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=20261117b" defer></script>
-  <script src="projects-data.js?v=20261117b" defer></script>
-  <script src="projects.js?v=20261117b" defer></script>
+  <script src="script.js?v=20261226" defer></script>
+  <script src="projects-data.js?v=20261226" defer></script>
+  <script src="projects.js?v=20261226" defer></script>
 
   <script type="application/ld+json">
   {
@@ -41,6 +41,8 @@
       "https://github.com/eshaq95",
       "https://www.linkedin.com/in/eshaq-rahmani-495043197/"
     ],
+    "description": "Data science and analytics graduate with a background in software and engineering.",
+    "knowsAbout": ["Data analytics", "Data science", "Machine learning", "Python", "SQL", "R", "Tableau"],
     "address": { "@type": "PostalAddress", "addressLocality": "Bristol", "addressCountry": "GB" },
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of Edinburgh" },
@@ -64,8 +66,8 @@
     </a>
     <nav aria-label="Sections">
       <ul class="nav-list">
-        <li><a href="#work">Work</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -78,8 +80,8 @@
       <h1 id="name">Eshaq Rahmani</h1>
       <div class="hero-body">
         <div class="hero-text">
-          <p class="lead">Mechanical engineer and software developer, studying for an MSc in Robotics at the University of Bristol.</p>
-          <p class="status">Based in Bristol. Open to graduate roles in robotics, software and engineering from September 2027.</p>
+          <p class="lead">Data science and analytics graduate with a background in software and engineering.</p>
+          <p class="status">Based in Bristol. Open to data analyst and data science roles.</p>
           <ul class="hero-links">
             <li><a data-email-user="eshaq-rahmani" data-email-domain="hotmail.com" href="#contact">Email</a></li>
             <li><a href="https://www.linkedin.com/in/eshaq-rahmani-495043197/" rel="me">LinkedIn</a></li>
@@ -87,35 +89,159 @@
           </ul>
         </div>
 
-        <figure class="trace">
-          <svg viewBox="0 0 310 226" role="img" aria-labelledby="trace-title">
-            <title id="trace-title">Our robot’s test course, 300 mm forward, a left and a right loop of 200 mm radius, a spin and 300 mm back in reverse, with a simulated odometry estimate that drifts away from it and ends about 9 cm from the start.</title>
-            <path class="trace-planned" d="M156.2 189.4 L156.2 182.4 L156.2 175.4 L156.2 168.4 L156.2 161.4 L156.2 154.4 L156.2 147.4 L156.2 140.4 L156.2 133.4 L156.2 126.4 L156.2 119.4 L156.2 112.4 L156.2 105.4 L156.2 98.4 L156.2 91.4 L156.2 84.4 L156.0 78.3 L155.2 72.2 L153.9 66.3 L152.1 60.4 L149.8 54.8 L147.0 49.4 L143.7 44.2 L140.0 39.3 L135.9 34.8 L131.4 30.7 L126.6 26.9 L121.5 23.6 L116.1 20.8 L110.4 18.4 L104.6 16.6 L98.7 15.2 L92.6 14.4 L86.5 14.1 L80.4 14.3 L74.3 15.1 L68.4 16.4 L62.5 18.2 L56.9 20.5 L51.5 23.3 L46.3 26.6 L41.4 30.3 L36.9 34.4 L32.8 38.9 L29.0 43.7 L25.7 48.8 L22.9 54.2 L20.5 59.9 L18.7 65.7 L17.3 71.6 L16.5 77.7 L16.2 83.8 L16.4 89.9 L17.2 96.0 L18.5 101.9 L20.3 107.8 L22.6 113.4 L25.4 118.8 L28.7 124.0 L32.4 128.9 L36.5 133.4 L41.0 137.5 L45.8 141.3 L50.9 144.6 L56.3 147.4 L62.0 149.8 L67.8 151.6 L73.7 153.0 L79.8 153.8 L85.9 154.1 L92.0 153.9 L98.1 153.1 L104.0 151.8 L109.9 150.0 L115.5 147.7 L120.9 144.9 L126.1 141.6 L131.0 137.9 L135.5 133.8 L139.6 129.3 L143.4 124.5 L146.7 119.4 L149.5 114.0 L151.9 108.3 L153.7 102.5 L155.1 96.6 L155.9 90.5 L156.2 84.4 L156.4 78.3 L157.2 72.2 L158.5 66.3 L160.3 60.4 L162.6 54.8 L165.4 49.4 L168.7 44.2 L172.4 39.3 L176.5 34.8 L181.0 30.7 L185.8 26.9 L190.9 23.6 L196.3 20.8 L202.0 18.4 L207.8 16.6 L213.7 15.2 L219.8 14.4 L225.9 14.1 L232.0 14.3 L238.1 15.1 L244.0 16.4 L249.9 18.2 L255.5 20.5 L260.9 23.3 L266.1 26.6 L271.0 30.3 L275.5 34.4 L279.6 38.9 L283.4 43.7 L286.7 48.8 L289.5 54.2 L291.9 59.9 L293.7 65.7 L295.1 71.6 L295.9 77.7 L296.2 83.8 L296.0 89.9 L295.2 96.0 L293.9 101.9 L292.1 107.8 L289.8 113.4 L287.0 118.8 L283.7 124.0 L280.0 128.9 L275.9 133.4 L271.4 137.5 L266.6 141.3 L261.5 144.6 L256.1 147.4 L250.4 149.8 L244.6 151.6 L238.7 153.0 L232.6 153.8 L226.5 154.1 L220.4 153.9 L214.3 153.1 L208.4 151.8 L202.5 150.0 L196.9 147.7 L191.5 144.9 L186.3 141.6 L181.4 137.9 L176.9 133.8 L172.8 129.3 L169.0 124.5 L165.7 119.4 L162.9 114.0 L160.5 108.3 L158.7 102.5 L157.3 96.6 L156.5 90.5 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 84.4 L156.2 91.4 L156.2 98.4 L156.2 105.4 L156.2 112.4 L156.2 119.4 L156.2 126.4 L156.2 133.4 L156.2 140.4 L156.2 147.4 L156.2 154.4 L156.2 161.4 L156.2 168.4 L156.2 175.4 L156.2 182.4 L156.2 189.4 L156.2 189.4"/>
-            <path class="trace-estimate" pathLength="1" d="M156.2 189.4 L156.2 182.4 L156.2 175.4 L156.2 168.4 L156.2 161.4 L156.2 154.4 L156.2 147.4 L156.2 140.4 L156.2 133.4 L156.2 126.4 L156.2 119.4 L156.2 112.4 L156.2 105.4 L156.2 98.4 L156.2 91.4 L156.2 84.4 L156.0 78.3 L155.2 72.2 L154.0 66.3 L152.2 60.4 L150.0 54.7 L147.2 49.3 L144.1 44.1 L140.5 39.1 L136.4 34.5 L132.1 30.3 L127.3 26.4 L122.3 22.9 L117.0 19.9 L111.4 17.4 L105.7 15.3 L99.8 13.7 L93.8 12.7 L87.7 12.1 L81.6 12.0 L75.5 12.5 L69.5 13.5 L63.6 15.0 L57.8 17.0 L52.2 19.4 L46.8 22.4 L41.8 25.7 L37.0 29.5 L32.5 33.7 L28.4 38.3 L24.8 43.1 L21.5 48.3 L18.7 53.7 L16.4 59.4 L14.5 65.2 L13.2 71.2 L12.3 77.2 L12.0 83.3 L12.2 89.4 L12.9 95.5 L14.1 101.5 L15.8 107.3 L18.1 113.0 L20.7 118.5 L23.9 123.7 L27.4 128.7 L31.4 133.3 L35.8 137.6 L40.5 141.5 L45.5 145.0 L50.8 148.0 L56.3 150.6 L62.0 152.7 L67.9 154.4 L73.9 155.5 L80.0 156.1 L86.1 156.2 L92.2 155.7 L98.2 154.8 L104.2 153.3 L110.0 151.4 L115.6 149.0 L120.9 146.1 L126.1 142.7 L130.9 139.0 L135.3 134.8 L139.4 130.3 L143.2 125.5 L146.4 120.3 L149.3 114.9 L151.7 109.3 L153.6 103.5 L154.9 97.5 L156.3 91.6 L158.1 85.7 L160.4 80.1 L163.2 74.7 L166.5 69.5 L170.2 64.6 L174.2 60.1 L178.7 55.9 L183.4 52.1 L188.5 48.7 L193.9 45.7 L199.5 43.3 L205.2 41.3 L211.2 39.8 L217.2 38.8 L223.3 38.3 L229.4 38.3 L235.5 38.9 L241.5 39.9 L247.4 41.5 L253.1 43.6 L258.7 46.1 L264.0 49.1 L269.0 52.6 L273.8 56.4 L278.2 60.7 L282.2 65.3 L285.8 70.2 L289.0 75.4 L291.7 80.9 L294.0 86.5 L295.7 92.4 L297.0 98.4 L297.7 104.4 L298.0 110.5 L297.7 116.6 L296.9 122.7 L295.6 128.6 L293.8 134.5 L291.5 140.1 L288.8 145.6 L285.6 150.8 L281.9 155.7 L277.9 160.3 L273.5 164.5 L268.7 168.3 L263.7 171.8 L258.3 174.7 L252.8 177.2 L247.0 179.3 L241.1 180.8 L235.1 181.9 L229.0 182.4 L222.9 182.4 L216.8 181.9 L210.8 180.8 L204.9 179.3 L199.1 177.3 L193.6 174.8 L188.2 171.8 L183.1 168.4 L178.4 164.6 L174.0 160.4 L169.9 155.8 L166.3 150.9 L163.1 145.7 L160.3 140.3 L158.0 134.6 L156.2 128.8 L154.9 122.8 L154.1 116.7 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L153.8 110.6 L152.5 117.5 L151.2 124.4 L150.0 131.3 L148.7 138.2 L147.4 145.1 L146.1 151.9 L144.9 158.8 L143.6 165.7 L142.3 172.6 L141.1 179.5 L139.8 186.4 L138.5 193.2 L137.2 200.1 L136.0 207.0 L134.7 213.9 L134.7 213.9"/>
-            <circle class="trace-start" cx="156.2" cy="189.4" r="4.5"/>
-            <circle class="trace-robot" cx="134.7" cy="213.9" r="4.5"/>
+        <figure class="hero-figure">
+          <svg viewBox="0 0 400 236" role="img" aria-labelledby="hero-chart-title">
+            <title id="hero-chart-title">Weekly calls to Jakarta’s 118 ambulance service from 2017 to 2022. The average falls from about 18 calls a week in 2017 to about 8 in 2022.</title>
+            <path class="hero-week" d="M2.0 87.5 L3.3 70.6 L4.6 87.5 L5.9 87.5 L7.2 87.5 L8.6 76.2 L9.9 76.2 L11.2 64.9 L12.5 59.3 L13.8 87.5 L15.1 59.3 L16.4 115.8 L17.7 127.1 L19.0 98.9 L20.4 104.5 L21.7 76.2 L23.0 127.1 L24.3 127.1 L25.6 87.5 L26.9 104.5 L28.2 93.2 L29.5 110.2 L30.8 59.3 L32.2 110.2 L33.5 115.8 L34.8 132.8 L36.1 121.5 L37.4 132.8 L38.7 132.8 L40.0 132.8 L41.3 166.7 L42.6 132.8 L44.0 132.8 L45.3 104.5 L46.6 149.8 L47.9 144.1 L49.2 132.8 L50.5 161.1 L51.8 155.4 L53.1 110.2 L54.5 115.8 L55.8 110.2 L57.1 115.8 L58.4 93.2 L59.7 70.6 L61.0 166.7 L62.3 155.4 L63.6 132.8 L64.9 87.5 L66.3 110.2 L67.6 64.9 L68.9 104.5 L70.2 200.7 L70.4 121.5 L71.5 98.9 L72.8 98.9 L74.1 127.1 L75.4 115.8 L76.7 138.5 L78.1 144.1 L79.4 104.5 L80.7 149.8 L82.0 127.1 L83.3 132.8 L84.6 149.8 L85.9 149.8 L87.2 172.4 L88.5 166.7 L89.9 110.2 L91.2 183.7 L92.5 166.7 L93.8 189.4 L95.1 132.8 L96.4 110.2 L97.7 47.9 L99.0 81.9 L100.3 110.2 L101.7 121.5 L103.0 110.2 L104.3 132.8 L105.6 104.5 L106.9 161.1 L108.2 132.8 L109.5 138.5 L110.8 138.5 L112.1 121.5 L113.5 161.1 L114.8 149.8 L116.1 144.1 L117.4 121.5 L118.7 115.8 L120.0 87.5 L121.3 127.1 L122.6 183.7 L123.9 127.1 L125.3 149.8 L126.6 144.1 L127.9 121.5 L129.2 70.6 L130.5 110.2 L131.8 149.8 L133.1 132.8 L134.4 132.8 L135.7 161.1 L137.1 161.1 L138.4 200.7 L138.7 161.1 L139.7 144.1 L141.0 110.2 L142.3 53.6 L143.6 115.8 L146.2 121.5 L147.5 138.5 L148.9 161.1 L150.2 132.8 L151.5 81.9 L152.8 121.5 L154.1 121.5 L155.4 93.2 L156.7 110.2 L158.0 110.2 L159.4 121.5 L160.7 127.1 L162.0 87.5 L163.3 127.1 L164.6 110.2 L165.9 104.5 L167.2 121.5 L168.5 81.9 L169.8 98.9 L171.2 161.1 L172.5 161.1 L173.8 121.5 L175.1 104.5 L176.4 132.8 L177.7 132.8 L179.0 127.1 L180.3 115.8 L181.6 166.7 L183.0 149.8 L184.3 144.1 L185.6 144.1 L186.9 149.8 L188.2 110.2 L189.5 127.1 L190.8 155.4 L192.1 178.1 L193.4 155.4 L194.8 161.1 L196.1 155.4 L197.4 132.8 L198.7 132.8 L200.0 127.1 L207.1 172.4 L207.9 121.5 L209.2 104.5 L210.5 110.2 L211.8 115.8 L213.1 121.5 L214.4 155.4 L215.7 138.5 L217.0 138.5 L218.4 93.2 L219.7 115.8 L221.0 166.7 L222.3 166.7 L223.6 195.0 L224.9 155.4 L226.2 195.0 L227.5 189.4 L228.8 178.1 L230.2 189.4 L231.5 189.4 L232.8 206.3 L234.1 189.4 L235.4 195.0 L236.7 183.7 L238.0 195.0 L239.3 206.3 L240.6 172.4 L242.0 172.4 L243.3 178.1 L244.6 189.4 L245.9 178.1 L247.2 161.1 L248.5 172.4 L249.8 166.7 L251.1 166.7 L252.5 155.4 L253.8 183.7 L255.1 144.1 L256.4 178.1 L257.7 195.0 L259.0 149.8 L260.3 166.7 L261.6 172.4 L262.9 200.7 L264.3 195.0 L265.6 183.7 L266.9 178.1 L268.2 155.4 L269.5 178.1 L270.8 178.1 L275.7 206.3 L276.1 132.8 L277.4 195.0 L278.7 178.1 L280.0 195.0 L281.3 172.4 L282.6 189.4 L283.9 178.1 L285.2 178.1 L286.5 172.4 L287.9 166.7 L289.2 195.0 L290.5 189.4 L291.8 172.4 L293.1 172.4 L294.4 172.4 L295.7 138.5 L297.0 132.8 L298.3 132.8 L299.7 144.1 L301.0 115.8 L302.3 149.8 L303.6 144.1 L304.9 127.1 L306.2 87.5 L307.5 59.3 L308.8 64.9 L310.1 36.6 L311.5 14.0 L312.8 87.5 L314.1 36.6 L315.4 87.5 L316.7 53.6 L318.0 98.9 L319.3 98.9 L320.6 132.8 L321.9 144.1 L323.3 115.8 L324.6 183.7 L325.9 149.8 L327.2 183.7 L328.5 166.7 L329.8 195.0 L331.1 195.0 L332.4 155.4 L333.7 172.4 L335.1 189.4 L336.4 178.1 L337.7 189.4 L339.0 189.4 L340.3 183.7 L341.6 195.0 L342.9 172.4 L344.1 206.3 L344.2 138.5 L345.5 183.7 L346.9 144.1 L348.2 138.5 L349.5 166.7 L350.8 161.1 L352.1 200.7 L353.4 200.7 L354.7 166.7 L356.0 132.8 L357.4 161.1 L358.7 189.4 L360.0 172.4 L361.3 149.8 L362.6 178.1 L363.9 172.4 L365.2 189.4 L366.5 172.4 L367.8 195.0 L369.2 189.4 L370.5 172.4 L371.8 200.7 L373.1 183.7 L374.4 183.7 L375.7 166.7 L377.0 195.0 L378.3 206.3 L379.6 200.7 L381.0 172.4 L382.3 183.7 L383.6 200.7 L384.9 183.7 L386.2 127.1 L387.5 104.5 L388.8 98.9 L390.1 42.3 L391.4 110.2 L392.8 115.8 L394.1 166.7 L395.4 195.0 L396.7 206.3 L398.0 189.4"/>
+            <path class="hero-year" pathLength="1" d="M2.0 110.8 H70.4 V132.9 H138.7 V127.7 H207.1 V167.2 H275.7 V146.6 H344.1 V167.8 H398.0"/>
+            <path class="hero-axis" d="M2 212 H398"/>
+            <text class="hero-tick" x="2.0" y="230">2017</text>
+            <text class="hero-tick" x="70.4" y="230">2018</text>
+            <text class="hero-tick" x="138.7" y="230">2019</text>
+            <text class="hero-tick" x="207.1" y="230">2020</text>
+            <text class="hero-tick" x="275.7" y="230">2021</text>
+            <text class="hero-tick" x="344.1" y="230">2022</text>
           </svg>
           <figcaption>
-            <p><span class="key key-planned" aria-hidden="true"></span>Our team robot’s test course: forward, a left and a right loop, a spin, then back.</p>
-            <p><span class="key key-estimate" aria-hidden="true"></span>Simulated odometry with a 3% error in wheel separation, ending about 9 cm from the start.</p>
+            <p><span class="key" aria-hidden="true"></span>Weekly calls to Jakarta’s 118 ambulance service.</p>
+            <p><span class="key key-accent" aria-hidden="true"></span>The average for each year, from about 18 calls a week in 2017 to about 8 in 2022. <a href="#ambulance">See the project</a></p>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Current study -->
-    <section class="section wrap" id="now" aria-labelledby="now-title">
-      <h2 id="now-title">Now</h2>
+    <!-- Data projects -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Data projects</h2>
       <div class="section-body">
-        <p class="section-intro">I am studying for an MSc in Robotics at the University of Bristol, from September 2026 to September 2027, and learning C++ along the way.</p>
-        <div class="entry">
-          <h3>Odometry for our team robot</h3>
-          <p>I am responsible for the subsystem that estimates the robot’s position from its wheel motion, while my teammate builds the motor subsystem. My first report focused on wheel separation. We are now working towards a test course of two loops, a spin and a reverse, comparing the real robot with its digital twin.</p>
-        </div>
-        <div class="entry">
-          <h3>Resistor colour bands, a machine vision group project</h3>
-          <p>Our group of six is counting the colour bands on resistors from images. My part covers model selection, data selection and evaluation.</p>
-        </div>
+        <article class="entry project" id="dashboards">
+          <div class="entry-head">
+            <h3>Commercial analytics dashboards</h3>
+            <p class="when">2025</p>
+          </div>
+          <p>How is a subscription business doing, and which marketing campaigns pay off? I built two Tableau dashboards for a made-up wellness brand, using synthetic data. The Spring 2025 sale brought in about kr 47 for every krone spent on it, and the Christmas sale about kr 8.</p>
+          <figure class="shot">
+            <a href="assets/projects/dashboard-exec.webp"><img src="assets/projects/dashboard-exec.webp" width="1200" height="960" loading="lazy" decoding="async" alt="The executive dashboard, with lines for recurring and net revenue from December 2024 to June 2025, revenue split into one-off and subscription sales, and four key figures."></a>
+            <figcaption>The executive dashboard for June 2025: 670 active subscribers, 0.70% churn and monthly recurring revenue of kr 180,765. Select it to see it in full size.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/projects/dashboard-campaigns.webp"><img src="assets/projects/dashboard-campaigns.webp" width="1200" height="960" loading="lazy" decoding="async" alt="The campaign dashboard, with revenue for the top three campaigns, revenue against marketing cost, and a timeline of when each campaign ran."></a>
+            <figcaption>The campaign dashboard: revenue, cost and timing of the three campaigns. On it, ROI means revenue divided by marketing cost.</figcaption>
+          </figure>
+          <p class="built">Built with Tableau, a PostgreSQL database and Python.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/commercial-analytics-dashboard">Dashboards on GitHub</a></p>
+        </article>
+
+        <article class="entry project" id="ambulance">
+          <div class="entry-head">
+            <h3>Ambulance call forecasting</h3>
+            <p class="when">2023</p>
+          </div>
+          <p>How many calls should an ambulance service expect each week, and when is it busiest? I analysed 3,742 calls to Jakarta’s charitable 118 service, from January 2017 to October 2022. Calls fell from about 18 a week to about 8, and the busiest time was 05:00 to 07:00. I fitted six forecasting models in R and used TBATS to forecast the next eight weeks, at about 4 to 6 calls a week.</p>
+          <figure class="viz viz-js" data-viz="ambulance">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage"></div>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">From the call data in the repo, grouped by week as in my R code, without the 8 calls that have no time. The shaded strip is the TBATS forecast. Hover, tap or use the arrow keys to read a week.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="https://github.com/eshaq95/Time-Series-Forecasting-Ambulance-Service-Calls/blob/main/poster/Final_poster.pdf"><img src="assets/projects/ambulance-poster.webp" width="1200" height="849" loading="lazy" decoding="async" alt="The A2 poster, with sections on the data, the six models, their evaluation and the eight-week forecast."></a>
+            <figcaption>My A2 poster, which used the busiest hours and days to inform staff scheduling. Select it to open the PDF on GitHub.</figcaption>
+          </figure>
+          <p class="built">Built with R and the forecast package.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/Time-Series-Forecasting-Ambulance-Service-Calls">Code and poster on GitHub</a></p>
+        </article>
+
+        <article class="entry project" id="car-insurance">
+          <div class="entry-head">
+            <h3>Car insurance customers</h3>
+            <p class="when">2022</p>
+          </div>
+          <p>Which health insurance customers would also want car insurance? Of 304,887 customers, 12.2% did. Interest was far higher after a past accident, at 23.7% against 0.5% without one, and it rose with the age of the vehicle. I compared SMOTEENN, SMOTENC and class weights for the imbalanced data, then tuned three models to predict who is interested. XGBoost did best, ahead of random forest and k-nearest neighbours.</p>
+          <figure class="viz viz-js" data-viz="car">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage"></div>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">From the raw data in the repo, before cleaning. Past accidents and the switch flag are recorded for only half of the customers.</p>
+            </figcaption>
+          </figure>
+          <p class="built">Built with Python, scikit-learn, XGBoost and imbalanced-learn.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/Car-Insurance-Prediction-ML">Code and report on GitHub</a></p>
+        </article>
+
+        <article class="entry project" id="credit-risk">
+          <div class="entry-head">
+            <h3>Credit risk scorecards</h3>
+            <p class="when">2023</p>
+          </div>
+          <p>Which loan applicants are likely not to repay? In the German Credit data, 300 of 1,000 applicants were bad risks. The share ran from 12% to 49% depending on the applicant’s checking account. I built linear and logistic regression scorecards for two groups of applicants, choosing the variables with Information Value and optimal binning. They beat guessing, but only modestly, with an AUC of 0.63 to 0.65.</p>
+          <figure class="viz viz-js" data-viz="credit">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage"></div>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">The bad risks are counted from the data in the repo. The scores are from my notebook, on the 30% of applicants kept back for validation.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/projects/credit-roc.webp"><img src="assets/projects/credit-roc.webp" width="1071" height="570" loading="lazy" decoding="async" alt="ROC curves for the two groups of applicants. In both, the linear and logistic regression curves run close together, a little above the diagonal line for guessing."></a>
+            <figcaption>ROC curves from my report. The two types of regression gave almost the same result.</figcaption>
+          </figure>
+          <p class="built">Built with Python, scikit-learn and optbinning.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/Credit-Risk-Scoring-Project">Code and report on GitHub</a></p>
+        </article>
+
+        <article class="entry project" id="text-classification">
+          <div class="entry-head">
+            <h3>Text classification with BERT</h3>
+            <p class="when">2023</p>
+          </div>
+          <p>Can a model tell what a post is about? In a team of seven, we compared four models on 18,846 newsgroup posts from 20 topics. I led the code and fine-tuned BERT, which did best with 70% accuracy and a macro F1 score of 0.69. Naive Bayes, a far simpler model, came very close with 0.68.</p>
+          <figure class="viz viz-js" data-viz="text">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage"></div>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">F1 score for each of the 20 newsgroups, ordered by the average of the four models. Every model found the same three groups hardest, highlighted: talk.religion.misc, talk.politics.misc and alt.atheism.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/projects/text-wordclouds.webp"><img src="assets/projects/text-wordclouds.webp" width="828" height="778" loading="lazy" decoding="async" alt="Twenty word clouds, one for each newsgroup, such as gun and firearm for talk.politics.guns and space and satellite for sci.space."></a>
+            <figcaption>Word clouds of the most common words in each newsgroup, from our notebook.</figcaption>
+          </figure>
+          <p class="built">Built with Python, PyTorch, Hugging Face Transformers and Keras.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/Text-Categorization-NLP-Newsgrouping">Code and report on GitHub</a></p>
+        </article>
+
+        <article class="entry project" id="trading">
+          <div class="entry-head">
+            <h3>Trading rules against machine learning</h3>
+            <p class="when">2024</p>
+          </div>
+          <p>Can trading rules beat simply holding a stock? For my MSc dissertation I tested 24,048 rules on Tesla’s share price, and compared the best ones with LSTM and SVM models. From 2010 to 2021, holding the stock returned more than any of the rules, and White’s Reality Check, which corrects for lucky results, confirmed it. From 2021 to 2024 the stock fell, and the best rules and the LSTM models did better than holding it.</p>
+          <figure class="viz viz-js" data-viz="trading">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage"></div>
+            <ul class="viz-legend" data-slot="legend">
+              <li><span class="swatch swatch-outline" aria-hidden="true"></span>Buy and hold</li>
+              <li><span class="swatch" aria-hidden="true"></span>Trading rule</li>
+              <li data-kind="ml"><span class="swatch swatch-accent" aria-hidden="true"></span>Machine learning model</li>
+            </ul>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">Annualised returns from my dissertation’s tables. Each rule is the best of its type, picked by Sharpe ratio on the 2010 to 2021 data. Trading costs are not included, so real returns would be lower.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/projects/trading-rules-train.webp"><img src="assets/projects/trading-rules-train.webp" width="1100" height="546" loading="lazy" decoding="async" alt="Line chart of growth from 2010 to 2021 on a log scale. Buy and hold finishes well above the best MACD, RSI, Bollinger Bands and moving average rules."></a>
+            <figcaption>From the report: growth from 2010 to 2021 on a log scale. The blue line is holding the stock.</figcaption>
+          </figure>
+          <p class="built">Built with Python, using LSTM and SVM models.</p>
+          <p class="code-link"><a href="https://github.com/eshaq95/Dissertation-ML-vs-Technical-Analysis-">Dissertation on GitHub</a></p>
+        </article>
       </div>
     </section>
 
@@ -139,219 +265,11 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section wrap" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="section-body">
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Autonomous drone control</h3>
-            <p class="when">2019</p>
-          </div>
-          <p>I re-engineered a drone’s control system with model-based design so that it could complete tasks on its own. I integrated machine vision with the Simulink control blocks for real-time feedback and navigation, analysed exported telemetry in MATLAB to tune the control loops, and coordinated with the mechanical team to integrate an automated hook.</p>
-          <p class="built">Built with MATLAB, Simulink and machine vision.</p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Real-time computer vision agent</h3>
-            <p class="when">2021</p>
-          </div>
-          <p>A personal project in Python that captures a game window in real time, finds target objects with HSV colour filtering and OpenCV template matching, and then acts on them through automated mouse and keyboard control while tracking its own inventory.</p>
-          <figure class="viz" data-viz="vision">
-            <div class="viz-bar" data-slot="controls"></div>
-            <div class="viz-stage" data-slot="stage">
-              <img src="assets/projects/vision-game.webp" width="960" height="523" loading="lazy" decoding="async" alt="A game frame captured by the agent, with magenta crosses on the iron ore it found.">
-            </div>
-            <div class="viz-sliders" data-slot="sliders"></div>
-            <figcaption>
-              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
-              <p class="viz-note">A frame captured by the agent, with magenta crosses on the ore it found.<span class="js-only"> The sliders run the colour filter from its code: each pixel is converted to hue, saturation and value, saturation is lowered by 4 and value raised by 90, and only pixels inside all three ranges are kept. Template matching then searches what is left.</span></p>
-            </figcaption>
-          </figure>
-          <p class="built">Built with Python, OpenCV, NumPy and PyAutoGUI.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/OpenCV-Runescape-MiningAI">Code on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Turbine blade design</h3>
-            <p class="when">2018</p>
-          </div>
-          <p>I wrote a MATLAB program that generates the twist and chord distribution of a turbine blade and picks an aerofoil profile for each section. I 3D printed the parts, assembled them with a micro-system electrical generator, and tested the prototype in the lab, where it produced measurable electrical output.</p>
-          <figure class="viz viz-js" data-viz="turbine">
-            <div class="viz-sliders" data-slot="sliders"></div>
-            <div class="viz-stats" data-slot="stats" aria-live="polite"></div>
-            <div class="viz-stage viz-pair" data-slot="stage"></div>
-            <div class="viz-bar viz-bar-end" data-slot="controls"></div>
-            <figcaption>
-              <p class="viz-note">The design method from my MATLAB program, rewritten in JavaScript. Change the operating point and it designs a new blade, with its twist, chord and power output. My original design was for 2,500 rpm in a 12 m/s wind, with three blades of 0.2 m radius. Once you change a setting, it shows as dashed lines. For reference, no turbine can beat the Betz limit, a power coefficient of 0.593.</p>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/projects/turbine-matlab.webp"><img src="assets/projects/turbine-matlab.webp" width="1100" height="517" loading="lazy" decoding="async" alt="The MATLAB program, its chord length plot and its output in the command window."></a>
-            <figcaption>The original MATLAB program and its output: a power coefficient of 0.484 at a tip speed ratio of 4.363, for a power output of 63.11 W.</figcaption>
-          </figure>
-          <p class="built">Built with MATLAB, 3D printing and lab testing.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/MATLAB-projects">Code on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Trading rules against machine learning</h3>
-            <p class="when">2024</p>
-          </div>
-          <p>For my MSc dissertation I tested 24,048 technical trading rules on Tesla stock data from 2010 to 2024 and compared the best of them with LSTM and SVM models. After correcting for data snooping with White’s Reality Check, none of the rules remained profitable at the 5% significance level, while an LSTM model using RSI and MACD inputs beat the best RSI rule out of sample by a statistically significant margin.</p>
-          <figure class="viz viz-js" data-viz="trading">
-            <div class="viz-bar">
-              <div data-slot="controls"></div>
-              <div class="viz-sub" data-slot="sub"></div>
-            </div>
-            <div class="viz-stage" data-slot="stage"></div>
-            <ul class="viz-legend" data-slot="legend">
-              <li><span class="swatch swatch-accent" aria-hidden="true"></span>Machine learning model</li>
-              <li><span class="swatch" aria-hidden="true"></span>Trading rule</li>
-              <li><span class="swatch swatch-outline" aria-hidden="true"></span>Buy and hold</li>
-            </ul>
-            <figcaption>
-              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
-              <p class="viz-note">From my dissertation’s tables. Each rule is the best of its type on data from 2010 to June 2021, and the Reality Check tests it against buy and hold over that same period.</p>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/projects/trading-rules-test.webp"><img src="assets/projects/trading-rules-test.webp" width="1100" height="546" loading="lazy" decoding="async" alt="Line chart of log cumulative returns from June 2021 to March 2024. The RSI and MACD rules finish highest, while buy and hold and the moving average rule finish below zero."></a>
-            <figcaption>From the report: log cumulative returns of the best rules against buy and hold over the test period.</figcaption>
-          </figure>
-          <p class="built">Built with Python, using LSTM and SVM models.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/Dissertation-ML-vs-Technical-Analysis-">Code and report on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Text classification with BERT</h3>
-            <p class="when">2023</p>
-          </div>
-          <p>I led the code for a team project that compared four models on the 20 Newsgroups dataset: Naive Bayes, LSTM, CNN and BERT. A fine-tuned BERT model performed best, with 70% accuracy and a macro F1 score of 0.69.</p>
-          <figure class="viz viz-js" data-viz="text">
-            <div class="viz-bar" data-slot="controls"></div>
-            <div class="viz-stage" data-slot="stage"></div>
-            <figcaption>
-              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
-              <p class="viz-note">F1 score for each of the 20 newsgroups, ordered by the average of the four models. Every model found the same three groups hardest, highlighted: talk.religion.misc, talk.politics.misc and alt.atheism.</p>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/projects/text-wordclouds.webp"><img src="assets/projects/text-wordclouds.webp" width="828" height="778" loading="lazy" decoding="async" alt="Twenty word clouds, one for each newsgroup, such as gun and firearm for talk.politics.guns and space and satellite for sci.space."></a>
-            <figcaption>Word clouds of the most common words in each newsgroup, from our notebook.</figcaption>
-          </figure>
-          <p class="built">Built with Python, PyTorch, Hugging Face Transformers and Keras.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/Text-Categorization-NLP-Newsgrouping">Code on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Ambulance call forecasting</h3>
-            <p class="when">2023</p>
-          </div>
-          <p>I forecast weekly call demand for Jakarta’s charitable 118 ambulance service from 3,742 calls between January 2017 and October 2022. I compared five forecasting models against a naive baseline, from exponential smoothing to ARIMA and TBATS. Holt’s linear model was the most accurate in cross-validation, but I chose TBATS because it captured the more complex patterns of the COVID-19 period, and used it to forecast the next eight weeks. I presented the forecast and the busiest hours and days, to inform staff scheduling, on an A2 poster.</p>
-          <figure class="viz viz-js" data-viz="ambulance">
-            <div class="viz-bar" data-slot="controls"></div>
-            <div class="viz-stage" data-slot="stage"></div>
-            <figcaption>
-              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
-              <p class="viz-note">From the call data in the repo, grouped by week as in my R code, without the 8 calls that have no time. The shaded strip is the TBATS forecast. Hover, tap or use the arrow keys to read a week.</p>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="https://github.com/eshaq95/Time-Series-Forecasting-Ambulance-Service-Calls/blob/main/poster/Final_poster.pdf"><img src="assets/projects/ambulance-poster.webp" width="1200" height="849" loading="lazy" decoding="async" alt="The A2 poster, with sections on the data, the six models, their evaluation and the eight-week forecast."></a>
-            <figcaption>My A2 poster, with the models, their evaluation and the forecast. Select it to open the PDF on GitHub.</figcaption>
-          </figure>
-          <p class="built">Built with R and the forecast package.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/Time-Series-Forecasting-Ambulance-Service-Calls">Code and poster on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Car insurance cross-sell model</h3>
-            <p class="when">2022</p>
-          </div>
-          <p>A health insurer wanted to know which of its customers would be interested in car insurance. Only 12.2% of the 304,887 customers in the data were. I chose features with chi-square tests and Pearson correlation, compared SMOTEENN, SMOTENC and class weights for the imbalance, and tuned XGBoost, random forest and k-nearest neighbours models. XGBoost did best, with a PR-AUC of 0.600 and a ROC-AUC of 0.775.</p>
-          <figure class="viz viz-js" data-viz="car">
-            <div class="viz-bar">
-              <div data-slot="controls"></div>
-              <div class="viz-sub" data-slot="sub"></div>
-            </div>
-            <div class="viz-stage" data-slot="stage"></div>
-            <figcaption>
-              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
-              <p class="viz-note">Interest by group is from the raw data in the repo, before cleaning. Model scores are for the best tuned version of each model.</p>
-            </figcaption>
-          </figure>
-          <p class="built">Built with Python, scikit-learn, XGBoost and imbalanced-learn.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/Car-Insurance-Prediction-ML">Code and report on GitHub</a></p>
-        </article>
-
-        <article class="entry project">
-          <div class="entry-head">
-            <h3>Online bookstore</h3>
-            <p class="when">Team project</p>
-          </div>
-          <p>In an agile team, I designed the relational database, optimised its SQL queries and integrated the Java back end with the front end, refining the design through sprint reviews and retrospectives.</p>
-          <p class="built">Built with Java, SQL, HTML and CSS, using Git and Jira.</p>
-          <p class="code-link"><a href="https://github.com/eshaq95/Online-Book-Store">Code on GitHub</a></p>
-        </article>
-
-        <h3 class="more-title">More projects</h3>
-        <ul class="more-list">
-          <li>
-            <div class="more-thumb"><img src="assets/projects/game-play.webp" width="900" height="524" loading="lazy" decoding="async" alt="The game: waste items lie on wooden paths that lead to four coloured recycling bins."></div>
-            <div class="entry-head"><a class="more-name" href="https://github.com/eshaq95/GarbageSorting-WebGame">Educational game website</a><span class="when">2022</span></div>
-            <p>Led the front end of a team-built game that teaches children how to sort waste.</p>
-          </li>
-          <li>
-            <div class="more-thumb is-diagram">
-              <svg viewBox="0 0 340 120" role="img" aria-label="The app’s three parts: a front end, a RESTful API and an SQL database.">
-                <rect class="dg-box" x="6" y="38" width="92" height="44" rx="6"/>
-                <text class="dg-text" x="52" y="60">Front end</text>
-                <path class="dg-arrow" d="M102 60 H120"/>
-                <path class="dg-head" d="M126 60 L118 55.5 V64.5 Z"/>
-                <rect class="dg-box" x="128" y="38" width="92" height="44" rx="6"/>
-                <text class="dg-text" x="174" y="60">REST API</text>
-                <path class="dg-arrow" d="M224 60 H242"/>
-                <path class="dg-head" d="M248 60 L240 55.5 V64.5 Z"/>
-                <path class="dg-box" d="M252 40 a42 8 0 0 0 84 0 a42 8 0 0 0 -84 0 V80 a42 8 0 0 0 84 0 V40"/>
-                <text class="dg-text" x="294" y="64">SQL</text>
-              </svg>
-            </div>
-            <div class="entry-head"><span class="more-name">Online movie store</span><span class="when">2021</span></div>
-            <p>A full-stack web app I built on my own, with a RESTful API and an SQL database.</p>
-          </li>
-          <li>
-            <div class="more-thumb"><img src="assets/projects/dashboard-exec.webp" width="1000" height="800" loading="lazy" decoding="async" alt="The executive dashboard for June 2025, with monthly recurring revenue, net revenue and key figures."></div>
-            <div class="entry-head"><a class="more-name" href="https://github.com/eshaq95/commercial-analytics-dashboard">Commercial analytics dashboards</a><span class="when">2025</span></div>
-            <p>Tableau dashboards for a fictional subscription brand, built on a PostgreSQL star schema with synthetic data.</p>
-          </li>
-          <li>
-            <div class="more-thumb is-contain"><img src="assets/projects/credit-roc.webp" width="644" height="448" loading="lazy" decoding="async" alt="ROC curves of the linear and logistic regression scorecards, for two groups of checking account status."></div>
-            <div class="entry-head"><a class="more-name" href="https://github.com/eshaq95/Credit-Risk-Scoring-Project">Credit risk scorecards</a><span class="when">2023</span></div>
-            <p>Linear and logistic regression scorecards on German credit data, with features chosen by weight of evidence and information value.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Education -->
     <section class="section wrap" id="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div class="section-body">
         <ol class="edu-list" reversed>
-          <li class="entry">
-            <div class="entry-head">
-              <h3>MSc Robotics</h3>
-              <p class="when">2026 to 2027, expected</p>
-            </div>
-            <p class="where">University of Bristol</p>
-          </li>
           <li class="entry">
             <div class="entry-head">
               <h3>MSc Data Science and Analytics</h3>
@@ -366,7 +284,7 @@
               <p class="when">2022</p>
             </div>
             <p class="where">Technological University of the Shannon, Athlone, Ireland</p>
-            <p>First Class Honours with 89.83% overall, including Object-Oriented Programming 1 and 2 (98% and 99%), Web Technologies (96%) and Networks and Cloud Architecture (95%).</p>
+            <p>First Class Honours with 89.83% overall, including Object-Oriented Programming 1 and 2 (98% and 99%), Networks and Cloud Architecture (95%) and Databases (90%).</p>
           </li>
           <li class="entry">
             <div class="entry-head">
@@ -374,7 +292,7 @@
               <p class="when">2020</p>
             </div>
             <p class="where">University of Edinburgh</p>
-            <p>Including Control and Instrumentation Engineering (81%).</p>
+            <p>Including Control and Instrumentation Engineering (81%) and Computational Methods and Modelling (69%).</p>
           </li>
         </ol>
       </div>
@@ -385,10 +303,10 @@
       <h2 id="skills-title">Skills</h2>
       <div class="section-body">
         <dl class="pairs">
-          <div><dt>Programming</dt><dd>Python, TypeScript, JavaScript, Java, SQL, MATLAB and R. Learning C++.</dd></div>
-          <div><dt>Robotics and engineering</dt><dd>Simulink and model-based design, machine vision with OpenCV, odometry, 3D printing and lab testing.</dd></div>
-          <div><dt>Software</dt><dd>Next.js, Prisma, PostgreSQL, REST APIs, Git, GitHub Actions, Docker, Jest, Playwright, Sentry and Azure.</dd></div>
-          <div><dt>Data and machine learning</dt><dd>NumPy, Pandas, scikit-learn, PyTorch, TensorFlow and Keras, Hugging Face, XGBoost and Tableau.</dd></div>
+          <div><dt>Data analysis</dt><dd>Python (pandas and NumPy), SQL (PostgreSQL and MySQL), R and Tableau.</dd></div>
+          <div><dt>Machine learning</dt><dd>scikit-learn, XGBoost, PyTorch, TensorFlow and Keras, Hugging Face and Optuna.</dd></div>
+          <div><dt>Software</dt><dd>TypeScript, JavaScript, Java, Next.js, Prisma, REST APIs, Git, GitHub Actions, Docker, Jest, Playwright, Sentry and Azure.</dd></div>
+          <div><dt>Engineering</dt><dd>MATLAB, Simulink and model-based design, OpenCV, 3D printing and lab testing.</dd></div>
           <div><dt>Ways of working</dt><dd>Agile delivery with Jira, and AI-assisted development with Cursor and Claude.</dd></div>
         </dl>
       </div>
@@ -404,6 +322,92 @@
           <div><dt>Pashto</dt><dd>Native</dd></div>
           <div><dt>Urdu</dt><dd>Understand when spoken</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Other projects: each one opens when selected -->
+    <section class="section wrap" id="other-projects" aria-labelledby="other-title">
+      <h2 id="other-title">Software and engineering</h2>
+      <div class="section-body">
+        <p class="section-intro">These are earlier projects. Select one to open it.</p>
+
+        <details class="fold" id="bookstore">
+          <summary><span class="fold-name">Online bookstore</span><span class="when">Team project</span></summary>
+          <div class="entry fold-body">
+            <p>In an agile team, I designed the relational database, optimised its SQL queries and integrated the Java back end with the front end, refining the design through sprint reviews and retrospectives.</p>
+            <p class="built">Built with Java, SQL, HTML and CSS, using Git and Jira.</p>
+            <p class="code-link"><a href="https://github.com/eshaq95/Online-Book-Store">Code on GitHub</a></p>
+          </div>
+        </details>
+
+        <details class="fold" id="movie-store">
+          <summary><span class="fold-name">Online movie store</span><span class="when">2021</span></summary>
+          <div class="entry fold-body">
+            <p>A full-stack web app I built on my own, with a front end, a RESTful API and an SQL database.</p>
+          </div>
+        </details>
+
+        <details class="fold" id="game">
+          <summary><span class="fold-name">Educational game website</span><span class="when">2022</span></summary>
+          <div class="entry fold-body">
+            <p>I led the front end of a team-built game that teaches children how to sort waste.</p>
+            <figure class="shot">
+              <a href="assets/projects/game-play.webp"><img src="assets/projects/game-play.webp" width="900" height="524" loading="lazy" decoding="async" alt="The game: waste items lie on wooden paths that lead to four coloured recycling bins."></a>
+              <figcaption>The game in play: each item has to reach the right recycling bin.</figcaption>
+            </figure>
+            <p class="code-link"><a href="https://github.com/eshaq95/GarbageSorting-WebGame">Code on GitHub</a></p>
+          </div>
+        </details>
+
+        <details class="fold" id="vision-agent">
+          <summary><span class="fold-name">Real-time computer vision agent</span><span class="when">2021</span></summary>
+          <div class="entry fold-body">
+            <p>A personal project in Python that captures a game window in real time, finds target objects with HSV colour filtering and OpenCV template matching, and then acts on them through automated mouse and keyboard control while tracking its own inventory.</p>
+            <figure class="viz" data-viz="vision">
+            <div class="viz-bar" data-slot="controls"></div>
+            <div class="viz-stage" data-slot="stage">
+              <img src="assets/projects/vision-game.webp" width="960" height="523" loading="lazy" decoding="async" alt="A game frame captured by the agent, with magenta crosses on the iron ore it found.">
+            </div>
+            <div class="viz-sliders" data-slot="sliders"></div>
+            <figcaption>
+              <p class="viz-readout" data-slot="readout" aria-live="polite"></p>
+              <p class="viz-note">A frame captured by the agent, with magenta crosses on the ore it found.<span class="js-only"> The sliders run the colour filter from its code: each pixel is converted to hue, saturation and value, saturation is lowered by 4 and value raised by 90, and only pixels inside all three ranges are kept. Template matching then searches what is left.</span></p>
+            </figcaption>
+          </figure>
+            <p class="built">Built with Python, OpenCV, NumPy and PyAutoGUI.</p>
+            <p class="code-link"><a href="https://github.com/eshaq95/OpenCV-Runescape-MiningAI">Code on GitHub</a></p>
+          </div>
+        </details>
+
+        <details class="fold" id="drone">
+          <summary><span class="fold-name">Autonomous drone control</span><span class="when">2019</span></summary>
+          <div class="entry fold-body">
+            <p>I re-engineered a drone’s control system with model-based design so that it could complete tasks on its own. I integrated machine vision with the Simulink control blocks for real-time feedback and navigation, analysed exported telemetry in MATLAB to tune the control loops, and coordinated with the mechanical team to integrate an automated hook.</p>
+            <p class="built">Built with MATLAB, Simulink and machine vision.</p>
+          </div>
+        </details>
+
+        <details class="fold" id="turbine">
+          <summary><span class="fold-name">Turbine blade design</span><span class="when">2018</span></summary>
+          <div class="entry fold-body">
+            <p>I wrote a MATLAB program that generates the twist and chord distribution of a turbine blade and picks an aerofoil profile for each section. I 3D printed the parts, assembled them with a micro-system electrical generator, and tested the prototype in the lab, where it produced measurable electrical output.</p>
+            <figure class="viz viz-js" data-viz="turbine">
+            <div class="viz-sliders" data-slot="sliders"></div>
+            <div class="viz-stats" data-slot="stats" aria-live="polite"></div>
+            <div class="viz-stage viz-pair" data-slot="stage"></div>
+            <div class="viz-bar viz-bar-end" data-slot="controls"></div>
+            <figcaption>
+              <p class="viz-note">The design method from my MATLAB program, rewritten in JavaScript. Change the operating point and it designs a new blade, with its twist, chord and power output. My original design was for 2,500 rpm in a 12 m/s wind, with three blades of 0.2 m radius. Once you change a setting, it shows as dashed lines. For reference, no turbine can beat the Betz limit, a power coefficient of 0.593.</p>
+            </figcaption>
+          </figure>
+            <figure class="shot">
+            <a href="assets/projects/turbine-matlab.webp"><img src="assets/projects/turbine-matlab.webp" width="1100" height="517" loading="lazy" decoding="async" alt="The MATLAB program, its chord length plot and its output in the command window."></a>
+            <figcaption>The original MATLAB program and its output: a power coefficient of 0.484 at a tip speed ratio of 4.363, for a power output of 63.11 W.</figcaption>
+          </figure>
+            <p class="built">Built with MATLAB, 3D printing and lab testing.</p>
+            <p class="code-link"><a href="https://github.com/eshaq95/MATLAB-projects">Code on GitHub</a></p>
+          </div>
+        </details>
       </div>
     </section>
 

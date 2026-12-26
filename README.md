@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal website of Eshaq Rahmani: mechanical engineer and software developer, studying for an MSc in Robotics at the University of Bristol.
+The personal website of Eshaq Rahmani, a data science and analytics graduate with a background in software and engineering. It shows six data projects, with interactive charts, plus work, education and skills.
 
 **Live site:** https://eshaq95.github.io/portfolio
 
@@ -29,7 +29,7 @@ Then open http://localhost:8000.
 
 ## Update the content
 
-Edit the text in `index.html`. Each section starts with a comment such as `<!-- Projects -->`. To add a project, copy an `<article class="entry project">` block and change the text.
+Edit the text in `index.html`. Each section starts with a comment such as `<!-- Data projects -->`. To add a project, copy an `<article class="entry project">` block and change the text.
 
 When you change `styles.css` or a script, also change the `?v=` number on its link in `index.html`, so visitors' browsers load the new file instead of an old saved copy.
 
@@ -41,16 +41,19 @@ Every image in `assets/projects/` and every number in `projects-data.js` comes f
 python3 tools/build_project_assets.py path/to/that/folder
 ```
 
-It needs Python 3 with Pillow, and poppler-utils for `pdfimages`, `pdftoppm` and `pdftotext`.
+It needs Python 3 with Pillow and openpyxl, and poppler-utils for `pdfimages`, `pdftoppm` and `pdftotext`.
 
 The interactive figures are built by `projects.js` when they come into view:
 
+- **Ambulance calls:** weekly calls with the TBATS forecast, and calls by hour and by day.
+- **Car insurance:** the share of customers interested in car insurance, by group.
+- **Credit risk:** the share of bad risks by checking account, and the scores of the four scorecards.
+- **Text classification:** F1 score for each newsgroup, for each of the four models.
+- **Trading rules:** annualised returns from the dissertation, in the period used to pick the rules and on unseen data.
 - **Computer vision agent:** the agent's HSV colour filter, run live on a frame it captured, with sliders for each range.
 - **Turbine blade:** the blade design method from the MATLAB code, ported to JavaScript, with sliders for rotor speed, wind speed and number of blades.
-- **Trading rules:** test-period returns and White's Reality Check p-values from the dissertation.
-- **Text classification:** F1 score for each newsgroup, for each of the four models.
-- **Ambulance calls:** weekly calls with the TBATS forecast, and calls by hour and by day.
-- **Car insurance:** interest in car insurance by customer group, and the three models' scores.
+
+The last two are in the folding list of software and engineering projects.
 
 Without JavaScript, the figures that need it are hidden and the images still show.
 
@@ -59,7 +62,7 @@ Without JavaScript, the figures that need it are hidden and the images still sho
 - **Layout:** minimal, with plenty of white space and section titles in a left-hand column.
 - **Type:** Schibsted Grotesk, a clean sans-serif, self-hosted with the site.
 - **Colour:** off-white with a deep red accent; in dark mode, deep blue with a soft green accent. The theme follows the visitor's system setting.
-- **Drawing:** the introduction shows our team robot's Phase 2 test course (300 mm forward, a left and a right loop of 200 mm radius, a 360° spin and 300 mm in reverse) and a simulated odometry estimate with a 3% error in wheel separation drifting away from it. The social preview image shows the same drawing.
+- **Opening chart:** weekly calls from the ambulance project, with the average for each year in the accent colour. The social preview image shows the same chart.
 - **Figures:** the project charts use the same colours as the page, so they follow the light and dark themes.
 - **Accessibility:** semantic HTML, visible keyboard focus and support for reduced motion.
 

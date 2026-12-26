@@ -280,85 +280,75 @@ a:hover {
   font-weight: 500;
 }
 
-/* The drawing: a planned path and a drifting odometry estimate */
+/* The opening chart: weekly ambulance calls, with the average for each year drawn over them */
 
-.trace svg {
+.hero-figure {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.hero-figure svg {
   display: block;
   width: 100%;
-  max-width: 25rem;
   height: auto;
   overflow: visible;
 }
 
-.trace-planned {
+.hero-week {
   fill: none;
   stroke: var(--granite);
-  stroke-opacity: 0.45;
-  stroke-width: 1.25;
+  stroke-opacity: 0.5;
+  stroke-width: 1;
   stroke-linejoin: round;
 }
 
-.trace-estimate {
+.hero-year {
   fill: none;
   stroke: var(--signal);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: trace-draw 4.4s cubic-bezier(0.45, 0.05, 0.3, 1) 0.4s forwards;
+  animation: hero-draw 2.8s cubic-bezier(0.45, 0.05, 0.3, 1) 0.3s forwards;
 }
 
-.trace-start {
-  fill: var(--snow);
-  stroke: var(--granite);
-  stroke-width: 1.5;
-}
-
-.trace-robot {
-  fill: var(--signal);
-  opacity: 0;
-  animation: trace-appear 0.5s ease 4.7s forwards;
-}
-
-@keyframes trace-draw {
+@keyframes hero-draw {
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-@keyframes trace-appear {
-  to {
-    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trace-estimate {
+  .hero-year {
     animation: none;
     stroke-dashoffset: 0;
   }
-
-  .trace-robot {
-    animation: none;
-    opacity: 1;
-  }
 }
 
-.trace figcaption {
-  margin-top: 1.5rem;
-  max-width: 25rem;
+.hero-axis {
+  stroke: color-mix(in srgb, var(--granite) 45%, transparent);
+  stroke-width: 1;
+}
+
+.hero-tick {
+  fill: var(--granite);
+  font-size: 11.5px;
+}
+
+.hero-figure figcaption {
+  margin-top: 1.25rem;
   color: var(--granite);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.trace figcaption p {
+.hero-figure figcaption p {
   position: relative;
   padding-left: 2.25rem;
 }
 
-.trace figcaption p + p {
+.hero-figure figcaption p + p {
   margin-top: 0.5rem;
 }
 
@@ -371,8 +361,8 @@ a:hover {
   border-top: 1.25px solid color-mix(in srgb, var(--granite) 60%, transparent);
 }
 
-.key-estimate {
-  border-top: 2px solid var(--signal);
+.key-accent {
+  border-top: 2.5px solid var(--signal);
 }
 
 @media (min-width: 56rem) {
@@ -382,10 +372,8 @@ a:hover {
     align-items: start;
   }
 
-  .trace {
+  .hero-figure {
     justify-self: end;
-    width: 100%;
-    max-width: 25rem;
   }
 }
 
@@ -500,104 +488,54 @@ a:hover {
   font-weight: 500;
 }
 
-/* More projects */
+/* Software and engineering projects: closed until selected */
 
-.more-title {
+.fold {
   max-width: var(--measure);
-  font-size: 1.25rem;
-  margin-top: 4.5rem;
-  padding-top: 2.25rem;
   border-top: 1px solid var(--frost);
 }
 
-.more-list {
-  max-width: var(--measure);
-  margin-top: 1.5rem;
-  display: grid;
-  gap: 2rem 2rem;
+.fold:last-of-type {
+  border-bottom: 1px solid var(--frost);
 }
 
-@media (min-width: 40rem) {
-  .more-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.fold summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+  cursor: pointer;
+  list-style: none;
 }
 
-.more-name {
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus sign that turns into a minus sign when the entry is open. */
+.fold summary::before {
+  content: "+";
+  flex: none;
+  width: 1ch;
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.fold[open] summary::before {
+  content: "\2212";
+}
+
+.fold-name {
+  flex: 1;
   font-weight: 600;
 }
 
-/* Keep the year on the first line, at the right, even when a long name wraps. */
-.more-list .entry-head {
-  flex-wrap: nowrap;
+.fold summary:hover .fold-name {
+  color: var(--signal);
 }
 
-.more-list .entry-head .when {
-  flex-shrink: 0;
-}
-
-.more-list p {
-  margin-top: 0.3rem;
-  color: var(--granite);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.more-thumb {
-  display: block;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 0.9rem;
-  overflow: hidden;
-  border: 1px solid var(--frost);
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.more-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.more-thumb.is-contain img {
-  object-fit: contain;
-}
-
-.more-thumb.is-diagram {
-  display: grid;
-  place-items: center;
-  background: var(--panel);
-}
-
-.more-thumb svg {
-  width: 88%;
-  height: auto;
-}
-
-.dg-box {
-  fill: none;
-  stroke: var(--granite);
-  stroke-width: 1.25;
-}
-
-.dg-text {
-  fill: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-.dg-arrow {
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 1.5;
-}
-
-.dg-head {
-  fill: var(--signal);
+.fold-body {
+  padding-bottom: 1.75rem;
 }
 
 /* Project figures: interactive charts, and images from my repos */
@@ -1055,6 +993,11 @@ html:not(.js) .js-only {
 
 /* Skills and languages */
 
+/* The same width as the entries above, so the right edges line up. */
+.pairs {
+  max-width: var(--measure);
+}
+
 .pairs > div {
   display: grid;
   gap: 0.15rem 2rem;
@@ -1074,7 +1017,7 @@ html:not(.js) .js-only {
 
 @media (min-width: 40rem) {
   .pairs > div {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 10rem minmax(0, 1fr);
   }
 }
 
@@ -1185,14 +1128,9 @@ html:not(.js) .js-only {
     position: static;
   }
 
-  .trace-estimate {
+  .hero-year {
     animation: none;
     stroke-dashoffset: 0;
-  }
-
-  .trace-robot {
-    animation: none;
-    opacity: 1;
   }
 
   a {
